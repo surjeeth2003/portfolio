@@ -6,18 +6,18 @@
 export const siteConfig = {
   name: "Surjeeth R",
   role: "Backend-leaning Full-Stack Engineer",
+  location: "Bengaluru, India",
+  // Falls back to localhost in dev; set NEXT_PUBLIC_SITE_URL in production so
+  // Open Graph/Twitter image URLs resolve to the real domain. Canonical URLs,
+  // sitemap, and robots configuration are handled in the SEO milestone.
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 } as const;
-
-// TODO: introduce a configurable production site URL (env-based) in the SEO milestone.
 
 export type NavLink = {
   label: string;
   href: string;
 };
 
-// Routes are defined per the approved V1 site architecture. Pages for these
-// routes are built out in later milestones (3-6); the nav reflects the full
-// intended structure ahead of that content landing.
 export const navLinks: NavLink[] = [
   { label: "Projects", href: "/projects" },
   { label: "Experience", href: "/experience" },
