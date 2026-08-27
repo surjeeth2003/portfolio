@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: `${siteConfig.name} — Portfolio`,
-  description: `${siteConfig.role}. Portfolio in progress.`,
+  description: `${siteConfig.role} building backend systems, AI-integrated applications, and production-oriented software.`,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
