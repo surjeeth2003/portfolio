@@ -5,12 +5,22 @@ type SectionProps = {
   children: ReactNode;
   id?: string;
   className?: string;
+  /** Hairline divider above the section. Off for a page's first section. */
+  divider?: boolean;
 };
 
-/** Homepage section wrapper: consistent vertical rhythm plus a hairline divider above. */
-export function Section({ children, id, className = "" }: SectionProps) {
+/** Section wrapper: consistent vertical rhythm plus an optional hairline divider above. */
+export function Section({
+  children,
+  id,
+  className = "",
+  divider = true,
+}: SectionProps) {
   return (
-    <section id={id} className={`border-t border-border py-16 sm:py-24 ${className}`}>
+    <section
+      id={id}
+      className={`${divider ? "border-t border-border" : ""} py-16 sm:py-24 ${className}`}
+    >
       <Container>{children}</Container>
     </section>
   );
