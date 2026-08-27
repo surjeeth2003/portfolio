@@ -18,6 +18,10 @@ const geistMono = Geist_Mono({
 const title = `${siteConfig.name} — Portfolio`;
 const description = `${siteConfig.role} building backend systems, AI-integrated applications, and production-oriented software.`;
 
+// Runs before paint to avoid a flash of the wrong theme: applies the
+// stored preference, falling back to the OS-level preference.
+const themeInitScript = `(function(){try{var s=localStorage.getItem('theme');var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(d)document.documentElement.classList.add('dark');}catch(e){}})();`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
@@ -45,7 +49,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="flex min-h-full flex-col font-sans">
         <a
           href="#main-content"

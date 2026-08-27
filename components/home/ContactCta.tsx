@@ -1,22 +1,32 @@
 import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/Button";
+import { ResumeDownloadButton } from "@/components/ui/ResumeDownloadButton";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { EmailIcon, GitHubIcon, LinkedInIcon } from "@/components/ui/icons";
+import { socialLinks } from "@/lib/site-config";
 
-// TODO: add direct email/LinkedIn/GitHub actions once the contact values in
-// context/portfolio-content.md are confirmed (currently marked TODO there).
 export function ContactCta() {
   return (
     <Section id="contact">
       <SectionHeading
         eyebrow="Get in touch"
         title="Interested in working together?"
-        description="The best way to reach me is through the details on my resume."
+        description="Reach out directly, or take a look at the resume."
       />
-      <div className="mt-8 flex flex-wrap gap-4">
-        <Button href="/resume">View Resume</Button>
-        <Button href="/projects" variant="secondary">
-          See the work first
+      <div className="mt-8 flex flex-wrap items-center gap-4">
+        <Button href={`mailto:${socialLinks.email}`} variant="secondary">
+          <EmailIcon />
+          Email
         </Button>
+        <Button href={socialLinks.linkedin} external variant="secondary">
+          <LinkedInIcon />
+          LinkedIn
+        </Button>
+        <Button href={socialLinks.github} external variant="secondary">
+          <GitHubIcon />
+          GitHub
+        </Button>
+        <ResumeDownloadButton />
       </div>
     </Section>
   );

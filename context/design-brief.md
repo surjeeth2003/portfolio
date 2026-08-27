@@ -271,7 +271,9 @@ Preferred visual direction:
 - Muted gray secondary text
 - One restrained accent color
 
-Dark mode is not required for V1.
+Light is the default theme. A dark theme is also implemented, toggleable
+via the nav, using the same accent color family adjusted for contrast on
+a dark background.
 
 ---
 

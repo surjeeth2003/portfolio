@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #fafaf9;
   --foreground: #171717;
@@ -7,6 +9,15 @@
   --border: #e4e2dd;
   --accent: #b5502b;
   --accent-foreground: #fafaf9;
+}
+
+.dark {
+  --background: #17140f;
+  --foreground: #f5f1ea;
+  --muted: #a69c8d;
+  --border: #332e26;
+  --accent: #d97d4a;
+  --accent-foreground: #17140f;
 }
 
 @theme inline {
@@ -23,6 +34,9 @@
 body {
   background: var(--background);
   color: var(--foreground);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 @layer utilities {
@@ -35,6 +49,40 @@ body {
     outline-offset: 2px;
     border-radius: 2px;
   }
+}
+
+/*
+ * Scroll-reveal: elements are visible by default (safe with no JS / before
+ * hydration). The Reveal component only adds .reveal-hidden, client-side,
+ * for elements that are below the fold at mount time, then removes it on
+ * intersection - so there's no risk of content getting stuck invisible.
+ */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.5s ease-out,
+    transform 0.5s ease-out;
+}
+
+@keyframes mobile-nav-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mobile-nav-panel {
+  animation: mobile-nav-in 0.18s ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -55,8 +55,10 @@ Implement:
 ├── /projects
 ├── /projects/[slug]
 ├── /experience
-├── /about
-└── /resume
+└── /about
+
+No dedicated /resume route - a resume PDF download button links directly
+to /resume.pdf instead.
 
 The content architecture should allow future expansion.
 
@@ -334,8 +336,8 @@ Stop after this milestone unless explicitly instructed to continue.
 
 Add:
 
-- Resume page
-- Resume PDF download
+- Resume PDF download button (Hero and Contact) - no dedicated Resume
+  page; self-activates once public/resume.pdf is provided
 - Favicon
 - Open Graph image
 - Approved project assets

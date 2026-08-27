@@ -7,9 +7,14 @@ type ButtonProps = {
   href: string;
   variant?: Variant;
   external?: boolean;
+  /** Same-origin file download (e.g. the resume PDF) — renders a plain anchor, not a routed Link. */
+  download?: boolean | string;
   className?: string;
   children: ReactNode;
-} & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "className" | "children">;
+} & Omit<
+  AnchorHTMLAttributes<HTMLAnchorElement>,
+  "href" | "className" | "children" | "download"
+>;
 
 const variantStyles: Record<Variant, string> = {
   primary: "bg-foreground text-background hover:bg-accent",
@@ -22,11 +27,20 @@ export function Button({
   href,
   variant = "primary",
   external = false,
+  download,
   className = "",
   children,
   ...anchorProps
 }: ButtonProps) {
-  const classes = `focus-ring inline-flex items-center justify-center gap-2 rounded-sm px-5 py-2.5 text-sm font-medium transition-colors motion-reduce:transition-none ${variantStyles[variant]} ${className}`;
+  const classes = `focus-ring inline-flex items-center justify-center gap-2 rounded-sm px-5 py-2.5 text-sm font-medium transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100 ${variantStyles[variant]} ${className}`;
+
+  if (download) {
+    return (
+      <a href={href} download={download} className={classes} {...anchorProps}>
+        {children}
+      </a>
+    );
+  }
 
   if (external) {
     return (

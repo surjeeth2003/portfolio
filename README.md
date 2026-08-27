@@ -11,7 +11,7 @@ The website presents:
 - Technical skills and engineering focus
 - Education
 - Research
-- Resume
+- A downloadable resume
 - Contact information
 
 ## Project Categories

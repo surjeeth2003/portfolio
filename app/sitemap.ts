@@ -3,7 +3,7 @@ import { projects } from "@/content/projects";
 import { siteConfig } from "@/lib/site-config";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPaths = ["", "/projects", "/experience", "/about", "/resume"];
+  const staticPaths = ["", "/projects", "/experience", "/about"];
 
   const staticRoutes = staticPaths.map((path) => ({
     url: `${siteConfig.url}${path}`,

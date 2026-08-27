@@ -172,8 +172,11 @@ V1 should contain:
 │       ├── AgentFactory
 │       ├── SmartWatch Community Platform
 │       └── Medallion Architecture ETL Pipelines
-├── About
-└── Resume
+└── About
+
+There is no dedicated Resume route. A resume PDF download button (Hero
+and Contact) links directly to /resume.pdf once that file is provided;
+it self-activates once the file exists, no separate page.
 
 For V1, the HashedIn workstreams do not need separate public routes.
 
@@ -235,9 +238,12 @@ Preferred direction:
 - Muted secondary text
 - One restrained professional accent color
 
-Dark mode is not required for V1.
-
-Do not add dark mode simply because it is common in developer portfolios.
+Light is the default theme. A dark theme is also implemented and
+user-toggleable (via the nav), per explicit request - not added merely
+because it is common in developer portfolios. It reuses the same design
+tokens (background, foreground, muted, border, accent) with values
+adjusted for contrast on a dark background, so components do not need
+per-component dark-mode styling.
 
 ---
 

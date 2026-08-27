@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { navLinks } from "@/lib/site-config";
 import { Container } from "./Container";
 
@@ -73,23 +74,29 @@ export function Nav() {
             </ul>
           </nav>
 
-          <button
-            type="button"
-            className="focus-ring flex h-10 w-10 items-center justify-center rounded-sm text-foreground md:hidden"
-            aria-expanded={open}
-            aria-controls="mobile-nav"
-            onClick={() => setOpen((prev) => !prev)}
-          >
-            <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
-            {open ? <CloseIcon /> : <MenuIcon />}
-          </button>
+          <div className="flex items-center gap-1">
+            <ThemeToggle />
+
+            <button
+              type="button"
+              className="focus-ring flex h-10 w-10 items-center justify-center rounded-sm text-foreground md:hidden"
+              aria-expanded={open}
+              aria-controls="mobile-nav"
+              onClick={() => setOpen((prev) => !prev)}
+            >
+              <span className="sr-only">
+                {open ? "Close menu" : "Open menu"}
+              </span>
+              {open ? <CloseIcon /> : <MenuIcon />}
+            </button>
+          </div>
         </div>
 
         {open ? (
           <nav
             id="mobile-nav"
             aria-label="Primary"
-            className="border-t border-border pb-6 md:hidden"
+            className="mobile-nav-panel border-t border-border pb-6 md:hidden"
           >
             <ul className="flex flex-col gap-1 pt-4">
               {navLinks.map((link) => (

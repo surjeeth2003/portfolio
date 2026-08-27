@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Reveal } from "@/components/ui/Reveal";
 import { Container } from "./Container";
 
 type SectionProps = {
@@ -9,7 +10,7 @@ type SectionProps = {
   divider?: boolean;
 };
 
-/** Section wrapper: consistent vertical rhythm plus an optional hairline divider above. */
+/** Section wrapper: consistent vertical rhythm, an optional hairline divider above, and a subtle scroll-reveal. */
 export function Section({
   children,
   id,
@@ -21,7 +22,9 @@ export function Section({
       id={id}
       className={`${divider ? "border-t border-border" : ""} py-16 sm:py-24 ${className}`}
     >
-      <Container>{children}</Container>
+      <Container>
+        <Reveal>{children}</Reveal>
+      </Container>
     </section>
   );
 }

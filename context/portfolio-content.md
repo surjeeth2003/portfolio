@@ -172,15 +172,9 @@ The work also involved validation of proposed security protocols through penetra
 
 Use only approved public contact information.
 
-TODO:
-
-Add the final verified values for:
-
-- Email
-- LinkedIn URL
-- GitHub URL
-
-Do not invent or guess URLs.
+Email: surjeethravi@gmail.com
+LinkedIn: https://www.linkedin.com/in/surjeeth-ravikumar-68517225a/
+GitHub: https://github.com/surjeeth2003
 
 ---
 

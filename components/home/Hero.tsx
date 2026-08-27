@@ -1,6 +1,7 @@
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { ResumeDownloadButton } from "@/components/ui/ResumeDownloadButton";
 import { siteConfig } from "@/lib/site-config";
 
 export function Hero() {
@@ -21,9 +22,7 @@ export function Hero() {
       </p>
       <div className="flex flex-wrap gap-4 pt-2">
         <Button href="/projects">View Projects</Button>
-        <Button href="/resume" variant="secondary">
-          View Resume
-        </Button>
+        <ResumeDownloadButton variant="secondary" />
         <Button href="#contact" variant="secondary">
           Contact
         </Button>
