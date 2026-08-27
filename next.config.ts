@@ -48,6 +48,9 @@ const nextConfig: NextConfig = {
   // Prevent `next dev` from writing/appending a generated agent-rules block
   // into this repo's CLAUDE.md, which is a real, hand-maintained project file.
   agentRules: false,
+  // Hide the Next.js dev-mode corner badge. Dev-only — it never appears in
+  // a production build regardless, but this keeps local preview clean too.
+  devIndicators: false,
   async headers() {
     return [
       {
