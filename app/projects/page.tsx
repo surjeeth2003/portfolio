@@ -1,14 +1,15 @@
-import type { Metadata } from "next";
 import { Section } from "@/components/layout/Section";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { projects } from "@/content/projects";
+import { buildMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Projects — Surjeeth R",
+export const metadata = buildMetadata({
+  title: "Projects",
   description:
     "Independent projects: applied machine learning and production-oriented, AI-integrated engineering.",
-};
+  path: "/projects",
+});
 
 export default function ProjectsPage() {
   return (

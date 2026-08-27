@@ -1,16 +1,17 @@
-import type { Metadata } from "next";
 import { Section } from "@/components/layout/Section";
 import { Badge } from "@/components/ui/Badge";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { education, research } from "@/content/education";
+import { buildMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = {
-  title: "About — Surjeeth R",
+export const metadata = buildMetadata({
+  title: "About",
   description:
     "Computer Science graduate and backend-leaning full-stack engineer: professional summary, engineering focus, education, and research.",
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

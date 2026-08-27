@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Section } from "@/components/layout/Section";
 import { Badge } from "@/components/ui/Badge";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -9,12 +8,14 @@ import { education, research } from "@/content/education";
 import { experience } from "@/content/experience";
 import { projects } from "@/content/projects";
 import { skillGroups } from "@/content/skills";
+import { buildMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = {
-  title: "Resume — Surjeeth R",
+export const metadata = buildMetadata({
+  title: "Resume",
   description: `${siteConfig.role} — resume summary covering experience, projects, skills, and education.`,
-};
+  path: "/resume",
+});
 
 export default function ResumePage() {
   return (

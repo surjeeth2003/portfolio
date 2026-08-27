@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { WorkstreamSection } from "@/components/experience/WorkstreamSection";
 import { experience } from "@/content/experience";
+import { buildMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Experience — Surjeeth R",
+export const metadata = buildMetadata({
+  title: "Experience",
   description: `${experience.role} at ${experience.company}. ${experience.overview}`,
-};
+  path: "/experience",
+});
 
 export default function ExperiencePage() {
   return (
