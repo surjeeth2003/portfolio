@@ -4,6 +4,8 @@ export type Workstream = {
   title: string;
   summary: string;
   tech: string[];
+  /** Verified, documented outcome — omitted where none is documented. */
+  outcome?: string;
 };
 
 // All HashedIn by Deloitte internship work lives here exclusively and must
@@ -21,8 +23,10 @@ export const experience = {
       area: "Applied AI",
       title: "AI-Driven Clinical Trial Protocol Drafting Platform",
       summary:
-        "Worked on a platform that pulled live data from the ClinicalTrials.gov public API and used AI to help draft protocol sections, with review, editing, and human involvement before finalization. Ranked in the Top 5 at HashedIn's internal product expo and received positive client feedback.",
+        "Worked on a platform that pulled live data from the ClinicalTrials.gov public API and used AI to help draft protocol sections, with review, editing, and human involvement before finalization.",
       tech: ["HuggingFace", "TensorFlow", "PyTorch", "Docker"],
+      outcome:
+        "Ranked in the Top 5 at HashedIn's internal product expo and received positive client feedback.",
     },
     {
       index: "02",
