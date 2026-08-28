@@ -67,13 +67,3 @@ Do not fabricate:
 5. Run verification.
 6. Fix errors.
 7. Review changes.
-
-## V1 Goal
-
-Build a polished, professional, secure, accessible, responsive, and deployable portfolio.
-
-## Deployment
-
-Planned deployment workflow:
-
-GitHub → Vercel → Custom Domain
